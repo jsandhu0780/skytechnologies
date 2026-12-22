@@ -34,9 +34,9 @@
   *{ box-sizing:border-box; }
   html{ background:var(--space); scroll-behavior:smooth; scroll-padding-top:16px; -webkit-text-size-adjust:100%; }
   body{ margin:0; color:var(--text); font:400 17px/1.6 var(--body); -webkit-font-smoothing:antialiased; overflow-x:clip; }
-  #sky{ position:fixed; inset:0; width:100%; height:100vh; height:100lvh; z-index:-1; pointer-events:none;
-    background:radial-gradient(ellipse 60% 30% at 50% 34%, #2b3a66 0, #0b1226 55%, var(--space) 100%); }
-  #sky.live{ background:none; }
+  #sky{ position:fixed; inset:0; width:100%; height:100vh; height:100lvh; z-index:-2; pointer-events:none; background:var(--space); }
+  #sky.plain{ background:var(--space) url(stars.jpg) center/cover; }
+  main::before{ content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,rgba(3,5,12,.8),rgba(3,5,12,.5) 34%,transparent 64%); }
   .shell{ width:100%; max-width:1200px; margin:0 auto; padding:0 clamp(20px,4vw,40px); }
   h1,h2,h3{ font-family:var(--display); color:var(--star); margin:0; text-wrap:balance; }
   h2{ font-weight:600; font-size:clamp(2rem,4.6vw,3.4rem); line-height:1.06; letter-spacing:-.025em; }
@@ -51,7 +51,7 @@
   .skip:focus{ left:12px; top:12px; z-index:100; background:var(--space); padding:12px 18px; }
 
   .masthead{ position:fixed; inset:0 0 auto; z-index:60; transition:background .25s; }
-  .masthead.down{ background:rgba(3,5,12,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  .masthead.down{ background:rgba(3,5,12,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
   .masthead .shell{ display:flex; align-items:center; justify-content:space-between; height:80px; }
   .wordmark{ display:flex; align-items:center; gap:10px; font:600 1.1rem var(--display); color:var(--star); text-decoration:none; }
   .wordmark svg{ width:26px; height:26px; }
@@ -65,13 +65,17 @@
   .btn:disabled{ opacity:.55; cursor:default; }
   @media (max-width:860px){ .far{ display:none; } }
 
-  .hero{ min-height:100vh; min-height:100svh; display:flex; align-items:flex-end; text-align:center; padding:300px 0 clamp(40px,7vh,80px);
-    background:linear-gradient(transparent 45%,rgba(3,5,12,.7) 72%,rgba(3,5,12,.5) 86%,transparent); }
-  h1{ font-weight:600; font-size:clamp(2.9rem,8.2vw,6.6rem); line-height:.98; letter-spacing:-.04em; max-width:11em; margin:0 auto; text-shadow:0 2px 40px rgba(3,5,12,.8); }
-  .lede{ font-size:clamp(1.05rem,1.6vw,1.25rem); max-width:39em; margin:26px auto 0; text-wrap:pretty; }
-  .actions{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:30px; }
+  .stage{ min-height:140vh; }
+  .stage > .shell{ min-height:100vh; min-height:100svh; display:flex; align-items:center; padding-top:90px; padding-bottom:50px; }
+  .stage:nth-of-type(6){ min-height:115vh; }
+  h1{ font-weight:600; font-size:clamp(2.9rem,7.4vw,6.2rem); line-height:.98; letter-spacing:-.04em; max-width:7.5em; }
+  .lede{ font-size:clamp(1.05rem,1.6vw,1.25rem); max-width:31em; margin:26px 0 0; text-wrap:pretty; }
+  .say{ max-width:31rem; }
+  .say h2{ margin-bottom:18px; font-size:clamp(2.3rem,5vw,4rem); }
+  .say p{ font-size:1.15rem; }
+  .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
 
-  main > section:not(.hero){ padding:clamp(80px,12vw,160px) 0 0; }
+  main > section:not(.stage){ padding:clamp(80px,12vw,160px) 0 0; }
   section header{ max-width:46rem; margin-bottom:clamp(36px,5vw,64px); }
   section header p{ margin-top:18px; font-size:1.13rem; }
 
@@ -79,20 +83,8 @@
   .caps h3{ font-size:clamp(1.4rem,2.3vw,1.8rem); margin-bottom:12px; }
   @media (min-width:760px){ .caps{ grid-template-columns:1fr 1fr; gap:72px clamp(40px,8vw,110px); } }
 
-  .layers{ position:relative; display:flex; flex-direction:column-reverse; list-style:none; margin:0; padding:0; }
-  .layers > svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
-  .layers polyline{ fill:none; stroke:var(--arm); stroke-opacity:.5; stroke-width:1.2; }
-  .layer{ position:relative; display:grid; gap:10px; padding:26px 0 26px 76px; }
-  .star{ position:absolute; top:42px; left:calc(var(--x) * .5); width:var(--s); height:var(--s); margin:calc(var(--s) / -2); border-radius:50%;
-    background:#fff; box-shadow:0 0 calc(var(--s) * .8) var(--arm),0 0 calc(var(--s) * 2.6) #4d86f0; }
-  .layer h3{ font-size:clamp(1.4rem,2.3vw,1.8rem); }
-  .tools{ display:flex; flex-wrap:wrap; gap:4px 22px; list-style:none; margin:14px 0 0; padding:0; color:var(--core); font-size:.98rem; }
-  @media (max-width:819px){ .star{ left:calc(var(--x) * .13); } }
-  @media (min-width:820px){
-    .layer{ grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:40px; padding:34px 0 34px 210px; }
-    .star{ top:52px; left:calc(var(--x) * .16); }
-  }
-  .thread{ margin-top:48px; max-width:46rem; font-size:1.13rem; }
+  .tools{ display:flex; flex-wrap:wrap; gap:4px 22px; list-style:none; margin:14px 0 0; padding:0; color:var(--core); font-size:1.05rem; font-weight:500; }
+  .thread{ max-width:50rem; font-size:clamp(1.2rem,2vw,1.5rem); line-height:1.5; }
 
   .role{ display:grid; gap:10px; padding:36px 0; border-top:1px solid var(--line); }
   .role-when{ color:var(--dim); }
@@ -128,6 +120,10 @@
   footer{ margin-top:clamp(90px,12vw,160px); padding:28px 0 36px; font-size:.95rem; color:var(--dim); }
   footer .shell{ display:flex; flex-wrap:wrap; gap:10px 28px; justify-content:space-between; }
   footer a{ margin-left:18px; } footer span span,footer a:first-child{ margin-left:0; }
+  @media (max-width:760px){
+    main::before{ background:linear-gradient(transparent 26%,rgba(3,5,12,.8) 58%,rgba(3,5,12,.9)); }
+    .stage > .shell{ align-items:flex-end; } h1{ font-size:2.9rem; } .say p{ font-size:1.05rem; }
+  }
   @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
 </style>
 </head>
@@ -146,8 +142,8 @@
       Sky Technologies
     </a>
     <nav aria-label="Sections">
-      <a class="far" href="#capabilities">Capabilities</a>
       <a class="far" href="#stack">Stack</a>
+      <a class="far" href="#capabilities">Capabilities</a>
       <a class="far" href="#experience">Experience</a>
       <a class="far" href="#about">Background</a>
       <a class="btn" href="#contact">Get in touch</a>
@@ -156,13 +152,18 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="shell">
-    <h1>Infrastructure at every altitude</h1>
-    <p class="lede">I'm Jashan Sandhu, a Senior Systems Engineer working across AWS, Azure, and <span style="white-space:nowrap">on-premises</span> platforms. Ten years spent making enterprise infrastructure scalable, secure, and cheaper to run.</p>
-    <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn quiet" href="#stack">View the stack</a></p>
-  </div>
-</section>
+<section class="stage" id="top"><div class="shell"><div>
+  <h1>Infrastructure at every altitude</h1>
+  <p class="lede">I'm Jashan Sandhu, a Senior Systems Engineer working across AWS, Azure, and <span style="white-space:nowrap">on-premises</span> platforms. Ten years spent making enterprise infrastructure scalable, secure, and cheaper to run.</p>
+  <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn quiet" href="#stack">Climb the stack</a></p>
+</div></div></section>
+<section class="stage" id="stack"><div class="shell"><div class="say"><h2>Datacenter</h2><p>Physical hosts, power and cooling, capacity planning, and the on-call rotations that keep thousands of servers answering.</p><ul class="tools"><li>Red Hat Linux</li><li>Bare metal</li><li>Capacity planning</li><li>Hardware triage</li><li>SLA / on-call</li></ul></div></div></section>
+<section class="stage"><div class="shell"><div class="say"><h2>Virtualization</h2><p>The abstraction that made everything above it possible — clustered hypervisors with high availability, fault tolerance, and tested recovery.</p><ul class="tools"><li>VMware vSphere</li><li>ESXi</li><li>vCenter</li><li>Azure Local</li><li>Site Recovery Manager</li><li>Storage &amp; SAN</li></ul></div></div></section>
+<section class="stage"><div class="shell"><div class="say"><h2>Cloud platforms</h2><p>Enterprise workloads architected across two providers, with the networking and identity design that decides whether the rest of it holds together.</p><ul class="tools"><li>AWS</li><li>Microsoft Azure</li><li>VPC / VNet design</li><li>IAM</li><li>Cost optimization</li><li>Migration</li></ul></div></div></section>
+<section class="stage"><div class="shell"><div class="say"><h2>Automation</h2><p>Infrastructure declared in code and shipped through pipelines, so environments are reproducible and every change has a commit behind it.</p><ul class="tools"><li>Terraform</li><li>CloudFormation</li><li>Azure DevOps</li><li>Jenkins</li><li>AWS CodePipeline</li><li>Git / BitBucket</li></ul></div></div></section>
+<section class="stage"><div class="shell"><div class="say"><h2>Platform &amp; visibility</h2><p>Where applications actually live now, and the instrumentation that makes their behaviour legible at three in the morning.</p><ul class="tools"><li>Kubernetes</li><li>Docker</li><li>Datadog</li><li>CloudWatch</li><li>Azure Monitor</li></ul></div></div></section>
+
+<section><div class="shell"><p class="thread"><strong>Security and networking run vertically through all five.</strong> A master's in information systems security and an AWS Advanced Networking specialty mean the segmentation, routing, and access model get designed in at the start rather than audited in at the end.</p></div></section>
 
 <section id="capabilities">
   <div class="shell">
@@ -174,41 +175,6 @@
       <article><h3>On-prem on vSphere and Azure Local</h3><p>Virtualized estates, storage, and physical networking kept healthy alongside cloud — including the migrations where workloads move up and the ones where they stay put for good reasons.</p></article>
       <article><h3>Cost, performance, and security</h3><p>Monitoring that catches problems before users do, tuning that keeps latency flat, and spend reviews that cut cloud bills without quietly trading away resilience.</p></article>
     </div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="shell">
-    <header><h2>The stack, ground to sky</h2>
-    <p>Read it from the bottom up — that's also the order I learned it in, starting in a server room and working upward.</p></header>
-    <ol class="layers" id="layers"><svg id="path" aria-hidden="true"><polyline/></svg>
-      <li class="layer" style="--x:22%;--s:7px">
-        <i class="star" aria-hidden="true"></i>
-        <h3>Datacenter</h3>
-        <div><p>Physical hosts, power and cooling, capacity planning, and the on-call rotations that keep thousands of servers answering.</p><ul class="tools"><li>Red Hat Linux</li><li>Bare metal</li><li>Capacity planning</li><li>Hardware triage</li><li>SLA / on-call</li></ul></div>
-      </li>
-      <li class="layer" style="--x:64%;--s:9px">
-        <i class="star" aria-hidden="true"></i>
-        <h3>Virtualization</h3>
-        <div><p>The abstraction that made everything above it possible — clustered hypervisors with high availability, fault tolerance, and tested recovery.</p><ul class="tools"><li>VMware vSphere</li><li>ESXi</li><li>vCenter</li><li>Azure Local</li><li>Site Recovery Manager</li><li>Storage &amp; SAN</li></ul></div>
-      </li>
-      <li class="layer" style="--x:34%;--s:11px">
-        <i class="star" aria-hidden="true"></i>
-        <h3>Cloud platforms</h3>
-        <div><p>Enterprise workloads architected across two providers, with the networking and identity design that decides whether the rest of it holds together.</p><ul class="tools"><li>AWS</li><li>Microsoft Azure</li><li>VPC / VNet design</li><li>IAM</li><li>Cost optimization</li><li>Migration</li></ul></div>
-      </li>
-      <li class="layer" style="--x:80%;--s:14px">
-        <i class="star" aria-hidden="true"></i>
-        <h3>Automation</h3>
-        <div><p>Infrastructure declared in code and shipped through pipelines, so environments are reproducible and every change has a commit behind it.</p><ul class="tools"><li>Terraform</li><li>CloudFormation</li><li>Azure DevOps</li><li>Jenkins</li><li>AWS CodePipeline</li><li>Git / BitBucket</li></ul></div>
-      </li>
-      <li class="layer" style="--x:48%;--s:20px">
-        <i class="star" aria-hidden="true"></i>
-        <h3>Platform &amp; visibility</h3>
-        <div><p>Where applications actually live now, and the instrumentation that makes their behaviour legible at three in the morning.</p><ul class="tools"><li>Kubernetes</li><li>Docker</li><li>Datadog</li><li>CloudWatch</li><li>Azure Monitor</li></ul></div>
-      </li>
-    </ol>
-    <p class="thread"><strong>Security and networking run vertically through all five.</strong> A master's in information systems security and an AWS Advanced Networking specialty mean the segmentation, routing, and access model get designed in at the start rather than audited in at the end.</p>
   </div>
 </section>
 
@@ -399,167 +365,161 @@
   })();
 
 
-  /* --- Constellation line through the stack --- */
-  (function(){
-    var list = document.getElementById('layers'), line = list.querySelector('polyline');
-    function draw(){
-      line.setAttribute('points', Array.prototype.map.call(list.querySelectorAll('.star'), function(s){
-        var li = s.parentNode;
-        return (li.offsetLeft + s.offsetLeft + s.offsetWidth / 2) + ',' + (li.offsetTop + s.offsetTop + s.offsetHeight / 2);
-      }).join(' '));
-    }
-    draw();
-    if (window.ResizeObserver) new ResizeObserver(draw).observe(list);
-  })();
-
-  /* --- Galaxy: plain WebGL, no library. Falls back to a CSS glow. --- */
-  (function(){
-    var cv = document.getElementById('sky');
-    var gl = cv.getContext('webgl', { alpha:false, antialias:false, powerPreference:'low-power' });
-    if (!gl) return;
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var small = Math.min(innerWidth, innerHeight) < 600;
-
-    var seed = 41;
-    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    function gauss(){ return Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.28318 * rnd()); }
-
-    var VS = 'attribute vec4 a;attribute vec4 c;attribute float ph;' +
-      'uniform float spin,tilt,dist,zoom,aspect,px,time,kind;uniform vec2 off,drift;varying vec4 v;' +
-      'void main(){v=c;' +
-      'if(kind>2.5){gl_Position=vec4(a.xy+drift*a.z,0.,1.);gl_PointSize=a.w*px;v.a*=.7+.3*sin(time*(.4+ph)+ph*40.);return;}' +
-      'float t=a.y+spin;vec3 p=vec3(cos(t)*a.x,a.z,sin(t)*a.x);' +
-      'float C=cos(tilt),S=sin(tilt);vec3 q=vec3(p.x,p.y*C+p.z*S,p.z*C-p.y*S);' +
-      'float d=dist+q.z;if(d<.12){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;return;}' +
-      'vec2 s=mat2(.961,.276,-.276,.961)*q.xy*zoom/d;' +
-      'gl_Position=vec4(s.x/aspect+off.x,s.y+off.y,0.,1.);' +
-      'gl_PointSize=clamp(a.w*px*2.6/d,1.,512.);' +
-      'if(kind>1.5)v.a*=.8+.2*sin(time*(.5+ph)+ph*50.);}';
-    var FS = 'precision mediump float;uniform highp float kind;varying vec4 v;void main(){' +
-      'vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);if(r>1.)discard;float f=1.-r,k;' +
-      'if(kind<.5)k=f*f;' +                                   /* haze and dust */
-      'else if(kind<1.5)k=f;' +                               /* stars */
-      'else{float g=exp(-r*26.)*1.6+exp(-r*5.)*.22;' +        /* bright stars with a flare */
-      'g+=(exp(-abs(p.x)*46.)*exp(-abs(p.y)*4.)+exp(-abs(p.y)*46.)*exp(-abs(p.x)*4.))*.55;k=kind>2.5?f*f:g*f;}' +
-      'gl_FragColor=vec4(v.rgb,min(v.a*k,1.));}';
-    function sh(t, src){ var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }
-    var pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
-    ['a','c','ph'].forEach(function(n, i){ gl.bindAttribLocation(pr, i, n); });
-    gl.linkProgram(pr);
-    function plain(){ cv.replaceWith(cv.cloneNode()); document.getElementById('sky').className = ''; }
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { plain(); return; }
-    gl.useProgram(pr); cv.className = 'live';
-    var U = {};
-    ['spin','tilt','dist','zoom','aspect','px','time','kind','off','drift'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
-
-    /* Two strong arms and two faint ones, wound as a logarithmic spiral */
-    function arm(r, shift){
-      var k = rnd(), base = k < .38 ? 0 : k < .76 ? 3.1416 : k < .88 ? 1.5708 : 4.7124;
-      return base - Math.log(r / .1) / .3 + (shift || 0);
-    }
-    function set(n, make){
-      var d = new Float32Array(n * 9);
-      for (var i = 0; i < n; i++) d.set(make(i), i * 9);
-      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
-      return { b:b, n:n };
-    }
-    function tint(r){                                         /* warm core to blue rim */
-      var m = Math.min(1, Math.max(0, (r - .1) / .38));
-      return [1 - .47 * m, .8 - .08 * m, .56 + .44 * m];
-    }
-    var K = small ? .5 : 1;
-    var haze = set(Math.round(1500 * K + 300), function(i){
-      var core = i % 5 === 0, r = core ? Math.abs(gauss()) * .11 : .12 + .85 * Math.pow(rnd(), .8), c = tint(r);
-      return [r, core ? rnd() * 6.283 : arm(r) + gauss() * .17, gauss() * (core ? .035 : .008),
-        core ? .13 : .07 + .1 * rnd(), c[0], c[1], c[2], (core ? .03 : .05 * (1.15 - r) * Math.min(1, .25 + r * 1.5)) / (small ? .75 : 1), 0];
-    });
-    var stars = set(Math.round(52000 * K), function(i){
-      var q = i % 20, r, a, h;
-      if (q < 4){ r = Math.abs(gauss()) * .13; a = rnd() * 6.283; h = gauss() * .045 * Math.exp(-r * 4); }
-      else if (q < 8){ r = Math.sqrt(rnd()) * 1.12; a = rnd() * 6.283; h = gauss() * .014; }
-      else { r = .1 + .98 * Math.pow(rnd(), .75); a = arm(r) + gauss() * (.09 + .1 * rnd()); h = gauss() * .01; }
-      var c = tint(r + gauss() * .08), w = rnd() < .12;
-      return [r, a, h, .0022 + .0034 * Math.pow(rnd(), 5), w ? 1 : c[0], w ? .78 : c[1], w ? .6 : c[2], .22 + .6 * rnd() * rnd(), 0];
-    });
-    var dust = set(Math.round(1700 * K), function(){
-      var r = .15 + .7 * rnd();
-      return [r, arm(r, .3) + gauss() * .09, gauss() * .004, .012 + .034 * rnd(), .05, .025, .03, .17 * (1.1 - r) * Math.min(1, r * 2.4), 0];
-    });
-    var nurseries = set(Math.round(210 * K), function(){       /* pink star-forming clouds */
-      var r = .24 + .66 * rnd();
-      return [r, arm(r) + gauss() * .07, 0, .012 + .03 * rnd(), 1, .32, .5, .16 + .2 * rnd(), 0];
-    });
-    var bright = set(small ? 50 : 95, function(i){
-      if (!i) return [0, 0, 0, .42, 1, .84, .6, .5, .1];
-      var r = .2 + .95 * rnd(), w = rnd() < .35;
-      return [r, arm(r) + gauss() * .25, gauss() * .06, .03 + .075 * Math.pow(rnd(), 3), w ? 1 : .68, w ? .78 : .84, w ? .56 : 1, .55 + .4 * rnd(), rnd()];
-    });
-    var far = set(small ? 260 : 620, function(){
-      var w = rnd() < .3, z = Math.pow(rnd(), 4);
-      return [rnd() * 2.2 - 1.1, rnd() * 2.2 - 1.1, .3 + z, .0022 + .0045 * z, w ? 1 : .75, w ? .85 : .86, w ? .72 : 1, .25 + .6 * rnd(), rnd()];
-    });
-
-    function pass(o, kind){
-      gl.uniform1f(U.kind, kind); gl.bindBuffer(gl.ARRAY_BUFFER, o.b);
-      [[4, 0], [4, 16], [1, 32]].forEach(function(p, i){ gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, p[0], gl.FLOAT, false, 36, p[1]); });
-      gl.drawArrays(gl.POINTS, 0, o.n);
-    }
-    var W, H;
-    function size(){
-      var r = Math.min(devicePixelRatio || 1, small ? 2 : 1.5);
-      W = cv.width = Math.round(cv.clientWidth * r); H = cv.height = Math.round(cv.clientHeight * r);
-      gl.viewport(0, 0, W, H);
-    }
-    function mix(a, b, t){ return a + (b - a) * t; }
-    var contact = document.getElementById('contact');
-    var low = small ? .15 : .22;
-    var mx = 0, my = 0, ex = 0, ey = 0, pos = null, last = 0, lost = false;
-
-    function frame(now){
-      var goal = Math.min(1.6, scrollY / innerHeight);
-      pos = pos === null || still ? goal : pos + (goal - pos) * .09;
-      ex += (mx - ex) * .04; ey += (my - ey) * .04;
-      var t = Math.min(1, pos), e = t * t * (3 - 2 * t), asp = W / H;
-      var end = Math.min(1, Math.max(0, 1.1 - contact.getBoundingClientRect().top / innerHeight));
-      cv.style.opacity = Math.max(1 - (1 - low) * Math.min(1, pos / .85), low + .12 * end);
-      if (still) e = 0;
-      var time = still ? 0 : now / 1000;
-      gl.clearColor(.012, .02, .047, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND);
-      gl.uniform1f(U.spin, .9 + time * .012 + e * .5);
-      gl.uniform1f(U.tilt, mix(.62, 1.2, e) + ey * .05);
-      gl.uniform1f(U.dist, mix(2.6, 1.55, e));
-      gl.uniform1f(U.zoom, 1.25 + 1.38 * Math.min(asp, 2));
-      gl.uniform1f(U.aspect, asp); gl.uniform1f(U.px, H); gl.uniform1f(U.time, time);
-      gl.uniform2f(U.off, ex * -.015, mix(asp < 1 ? .4 : .33, 0, e));
-      gl.uniform2f(U.drift, ex * -.02, ey * .02 + pos * .06);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-      pass(far, 3); pass(haze, 0); pass(stars, 1); pass(nurseries, 0);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); pass(dust, 0);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE); pass(bright, 2);
-    }
-    function loop(now){
-      if (lost) return;
-      requestAnimationFrame(loop);
-      if (now - last < (pos > 1 ? 32 : 15)) return;            /* half rate once it is only a backdrop */
-      last = now; frame(now);
-    }
-    addEventListener('resize', function(){ size(); if (still) frame(0); });
-    cv.addEventListener('webglcontextlost', function(){ lost = true; plain(); });
-    size();
-    if (still) { frame(0); addEventListener('scroll', function(){ frame(0); }, { passive:true }); }
-    else {
-      addEventListener('pointermove', function(e){ mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive:true });
-      requestAnimationFrame(loop);
-    }
-  })();
-
   /* --- Solid header once content scrolls under it --- */
   (function(){
     var m = document.querySelector('.masthead');
     function set(){ m.classList.toggle('down', scrollY > innerHeight * .3); }
     addEventListener('scroll', set, { passive:true }); set();
   })();
+/* Star shapes: about 34,000 points that rebuild into each layer of the stack as the page scrolls.
+   Plain WebGL, no library. Without WebGL the page shows stars.jpg instead. */
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = Math.min(innerWidth, innerHeight) < 600;
+let cv = document.getElementById('sky');
+const gl = cv.getContext('webgl', { alpha:false, antialias:false }), stages = [...document.querySelectorAll('.stage')];
+let dead = false, W, H, pos = null, touchX = 9, touchY = 9, scale = small ? 1.5 : Math.min(1.5, devicePixelRatio || 1);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
+
+const HEAD = `precision highp float;
+uniform vec2 res,off; uniform float t; uniform sampler2D nz;
+float h1(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float n2(vec2 x){ vec2 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return texture2D(nz,(i+f+.5)/256.).r; }
+float stars(vec2 p,float k){ vec2 c=floor(p*k),f=fract(p*k)-.5; float h=h1(c); if(h<.86)return 0.;
+  vec2 o=vec2(h1(c+3.1),h1(c+7.7))-.5; float b=(h-.86)/.14; return b*b*smoothstep(.16*b+.05,0.,length(f-o*.6))*(.75+.25*sin(t*(1.+h*2.)+h*90.)); }
+vec3 tone(vec3 c){ return pow(1.-exp(-c*1.25),vec3(.86)); }
+`;
+/* Soft mist, tinted per stage, with a faint glow in the outline of the current star shape */
+const MIST = `
+uniform vec4 stg; uniform vec3 cA,cB,cL; /* stage, blend, scale; base, mist and glow colours */
+float land(float i,vec2 q){ float r=length(q);
+  if(i<.5)return length(q*vec2(.85,1.15));
+  if(i<1.5){ vec2 b=max(abs(q)-vec2(.7,.62),0.); return length(b)+.25; }
+  if(i<2.5){ vec2 b=max(abs(q)-vec2(.55,.6),0.); return length(b)+.3; }
+  if(i<3.5)return length(q*vec2(.72,1.25));
+  if(i<4.5)return min(length(q-vec2(.68,0.)),length(q+vec2(.68,0.)))+.15;
+  return r; }
+void main(){ vec2 p=(gl_FragCoord.xy*2.-res)/res.y, q=(p-off)/stg.z;
+  vec2 w=vec2(n2(p*.55+vec2(t*.022,3.)),n2(p*.55+vec2(7.,-t*.018)))-.5;
+  float a=n2(p*.7+w*2.2+vec2(-t*.02,t*.012)), b=n2(p*1.25-w*2.6+vec2(t*.016,11.)), mist=smoothstep(.18,.95,a*.65+b*.35);
+  float h=mix(land(stg.x,q),land(stg.x+1.,q),stg.y), halo=exp(-h*h*1.15);
+  vec3 c=cA*(.75+.35*mist)+cB*mist*mist*.62+cB*halo*(.42+.5*a)+cL*halo*b*.022;
+  c+=vec3(.85,.9,1.)*(stars(p+t*.0015,15.)*.22+stars(p+4.-t*.001,30.)*.3);
+  c=tone(c)+(h1(gl_FragCoord.xy+fract(t))-.5)/255.;                    /* a trace of grain hides colour banding */
+  gl_FragColor=vec4(c,1.); }`;
+const LOW = [[.012,.018,.06],[.006,.03,.052],[.026,.014,.066],[.045,.02,.05],[.004,.036,.036],[.008,.02,.065]];
+const HIGH = [[.075,.085,.23],[.03,.13,.2],[.13,.07,.27],[.24,.095,.15],[.025,.15,.13],[.045,.1,.29]];
+const LINE = [[1,.8,.5],[.5,.85,1],[.8,.68,1],[1,.68,.55],[.55,1,.8],[1,.83,.56]];
+const PASS_V = 'attribute vec4 a;void main(){gl_Position=vec4(a.xy,0.,1.);}';
+/* Particles: a and c are the shapes either side of the morph; a.w and c.w are glow */
+const PT_V = `attribute vec4 a,c;attribute float ph;uniform float mixv,aspect,px,t,sz,k;uniform vec2 rot,off,m;uniform vec3 hue;varying vec4 v;
+vec3 ry(vec3 p,float r){float C=cos(r),S=sin(r);return vec3(p.x*C+p.z*S,p.y,p.z*C-p.x*S);}
+void main(){ float e=clamp(mixv*1.7-ph*.7,0.,1.);e=e*e*(3.-2.*e); vec3 p=mix(ry(a.xyz,rot.x),ry(c.xyz,rot.y),e); float w=e*(1.-e)*4.;
+ p+=w*.42*vec3(sin(ph*91.+p.y*3.+t*.6),cos(ph*57.+p.x*3.),sin(ph*33.+t*.4)); p+=.006*vec3(sin(t+ph*60.),cos(t*.8+ph*80.),0.);
+ float d=3.4+p.z; vec2 q=p.xy*3.4/d*sz+off*vec2(aspect,1.); vec2 g=q-m*vec2(aspect,1.);float r=length(g); q+=g/(r+.001)*.11*exp(-r*r*26.);
+ float glw=mix(a.w,c.w,e); gl_Position=vec4(q.x/aspect,q.y,0.,1.); gl_PointSize=(1.6+2.6*glw*glw)*px*(3.4/d)*(sz+.35); float dep=clamp(1.-p.z*.8,.14,1.6);
+ v=vec4(mix(hue,vec3(1.,.74,.42),step(.9,fract(ph*13.7))),(.16+.62*glw)*dep*k*(.8+.2*sin(t*1.7+ph*70.))); }`;
+const PT_F = 'precision mediump float;varying vec4 v;void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);if(r>1.)discard;gl_FragColor=vec4(v.rgb*v.a*(1.-r),1.);}';
+
+function build(vs, fs, attrs){
+  const p = gl.createProgram();
+  for (const [k, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
+  (attrs || ['a']).forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+  return { p, u:new Proxy({}, { get:(o, n) => n in o ? o[n] : o[n] = gl.getUniformLocation(p, n) }) };
+}
+function buffer(d){ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; }
+function attr(b, list, stride){ gl.bindBuffer(gl.ARRAY_BUFFER, b); for (const [i, n, o] of list) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride, o); } }
+function only(n){ for (let i = 0; i < 3; i++) i < n ? gl.enableVertexAttribArray(i) : gl.disableVertexAttribArray(i); }
+let seed = 41; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.28318 * rnd());
+
+const CITY = { tor:[43.7,-79.4], mtl:[45.5,-73.6], va:[39,-77.5], or:[45.8,-119.7], tx:[29.4,-98.5], sao:[-23.5,-46.6], dub:[53.3,-6.3], lon:[51.5,-.1], fra:[50.1,8.7], mum:[19.1,72.9], del:[28.6,77.2], sin:[1.35,103.8], tok:[35.7,139.7], syd:[-33.9,151.2], dxb:[25.2,55.3], joh:[-26.2,28] };
+const ROUTE = ['tor va','tor mtl','tor or','va tx','va sao','va dub','mtl lon','or tx','or tok','tor fra','fra dxb','dxb mum','lon joh','del sin','sin tok','sin syd','tx sao'].map(r => r.split(' ').map(k => {
+  const la = CITY[k][0] * Math.PI / 180, lo = CITY[k][1] * Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; }));
+
+
+let tri, misty;
+function mist(time, off, set){
+  gl.useProgram(misty.p); only(1); attr(tri, [[0, 2, 0]], 0);
+  gl.uniform2f(misty.u.res, W, H); gl.uniform1f(misty.u.t, time); gl.uniform1i(misty.u.nz, 0); gl.uniform2f(misty.u.off, ...off); set(misty.u);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+/* ---- Particle shapes ---- */
+let shapes, N = small ? 15000 : 34000;
+function makeShapes(land){
+  const pick = l => l[Math.floor(rnd() * l.length)], one = f => { const d = new Float32Array(N * 4); for (let i = 0; i < N; i++) d.set(f(i), i * 4); return buffer(d); };
+  const edge = (cx, cy, cz, x, y, z) => { const u = rnd() * 2 - 1, a = rnd() < .5 ? -1 : 1, b = rnd() < .5 ? -1 : 1, k = Math.floor(rnd() * 3); return k === 0 ? [cx + u * x, cy + a * y, cz + b * z] : k === 1 ? [cx + a * x, cy + u * y, cz + b * z] : [cx + a * x, cy + b * y, cz + u * z]; };
+  const spiral = () => { if (rnd() < .2) { const r = Math.abs(gauss()) * .16, a = rnd() * 6.283; return tilt([Math.cos(a) * r, gauss() * .05, Math.sin(a) * r], .9); }
+    const r = .12 + 1.05 * Math.pow(rnd(), .8), a = (rnd() < .5 ? 0 : 3.1416) - Math.log(r / .1) / .34 + gauss() * .16; return tilt([Math.cos(a) * r, gauss() * .02, Math.sin(a) * r], .25 + .75 * rnd() * rnd()); };
+  const tilt = (p, g) => { const C = Math.cos(.75), S = Math.sin(.75); return [p[0] * 1.25, (p[1] * C + p[2] * S) * 1.25, (p[2] * C - p[1] * S) * 1.25, g]; };
+  const rack = () => { const x = (Math.floor(rnd() * 3) - 1) * .74, q = rnd(); if (q < .3) return [...edge(x, 0, 0, .31, .98, .34), .55];
+    const row = Math.floor(rnd() * 16), y = -.89 + row * .119; if (q < .8) return [x + (rnd() * 2 - 1) * .27, y + (rnd() < .5 ? -.04 : .04), -.34, .25]; return [x + (Math.floor(rnd() * 9) - 4) * .058 + gauss() * .004, y + gauss() * .004, -.345, 1]; };
+  const cubes = () => { const a = [0, 0, 0].map(() => (Math.floor(rnd() * 3) - 1) * .68); if (rnd() < .14) return [a[0] + gauss() * .035, a[1] + gauss() * .035, a[2] + gauss() * .035, 1]; return [...edge(...a, .22, .22, .22), .5]; };
+  const puffs = [[-.78, -.12, 0, .36], [-.36, .16, .05, .5], [.2, .3, 0, .6], [.72, .02, .04, .42], [.1, -.08, -.3, .42], [-.3, -.1, .3, .4], [.45, -.1, .25, .4]];
+  const cloud = () => { for (let n = 0; n < 40; n++) { const c = pick(puffs), z = rnd() * 2 - 1, a = rnd() * 6.283, r = Math.sqrt(1 - z * z), R = c[3] * (rnd() < .8 ? 1 : .9 + rnd() * .1), p = [c[0] + r * Math.cos(a) * R, c[1] + z * R, c[2] + r * Math.sin(a) * R];
+      if (p[1] < -.38) p[1] = -.38; if (puffs.every(o => o === c || Math.hypot(p[0] - o[0], p[1] - o[1], p[2] - o[2]) > o[3] * .97)) return [p[0] * 1.12, p[1] * 1.12 - .02, p[2] * 1.12, .2 + .7 * rnd() * rnd()]; } return [0, -.4, 0, .1]; };
+  const loop = () => { const a = rnd() * 6.283, q = 1 + Math.sin(a) ** 2, b = rnd() * 6.283, r = rnd() < .7 ? .13 : .13 * Math.sqrt(rnd()), band = Math.floor(a / 6.283 * 26) % 2;
+    return [1.32 * Math.cos(a) / q + Math.cos(b) * r, 1.5 * Math.sin(a) * Math.cos(a) / q + Math.sin(b) * r, .3 * Math.sin(a) + Math.sin(b * 2) * r, band ? .85 : .16]; };
+  const globe = i => { const R = 1.05; if (i % 15 === 0) { const [a, b] = pick(ROUTE), f = rnd(), g = Math.acos(a[0]*b[0] + a[1]*b[1] + a[2]*b[2]), k1 = Math.sin((1 - f) * g) / Math.sin(g), k2 = Math.sin(f * g) / Math.sin(g), h = R * (1 + .22 * g * f * (1 - f)); return [0, 1, 2].map(j => (a[j] * k1 + b[j] * k2) * h * (j === 2 ? -1 : 1)).concat(.75); }
+    for (let n = 0; n < 60; n++) { const y = rnd() * 2 - 1, lo = rnd() * 6.283 - 3.1416, r = Math.sqrt(1 - y * y), on = !land || land(lo, Math.asin(y)) || rnd() < .006; if (on) return [r * Math.sin(lo) * R, y * R, -r * Math.cos(lo) * R, .55 + .4 * rnd()]; } return [0, 0, 0, 0]; };
+  const ph = new Float32Array(N); for (let i = 0; i < N; i++) ph[i] = rnd();
+  shapes = { p:shapes ? shapes.p : build(PT_V, PT_F, ['a', 'c', 'ph']), ph:buffer(ph), s:[spiral, rack, cubes, cloud, loop, globe].map(one) };
+}
+const HUE = [[.5, .7, 1], [.3, .72, 1], [.45, .62, 1], [.72, .86, 1], [.35, .95, .85], [.42, .72, 1]];
+function drawShapes(time){
+    const i = clamp(Math.floor(pos), 0, 4), f = smooth((pos - i - .22) / .56), asp = W / H, g = shapes.p, wide = asp > 1, spin = j => j === 5 ? time * .1 - 2.5 : j === 0 ? Math.sin(time * .1) * .25 : -.45 + Math.sin(time * .22) * .35;
+  const between = l => l[i].map((h, j) => mix(h, l[i + 1][j], f)), sz = wide ? Math.min(.66, asp * .36) : .37;
+  const calm = smooth((pos - 5.05) / .75);                    /* the globe steps back once the reading sections start */
+  mist(time, [wide ? .42 * asp : 0, wide ? 0 : .4], u => { gl.uniform4f(u.stg, i, f, sz * 1.12, 0); gl.uniform3f(u.cA, ...between(LOW)); gl.uniform3f(u.cB, ...between(HIGH)); gl.uniform3f(u.cL, ...between(LINE)); });
+  gl.useProgram(g.p); only(3);
+  attr(shapes.s[i], [[0, 4, 0]], 0); attr(shapes.s[i + 1], [[1, 4, 0]], 0); attr(shapes.ph, [[2, 1, 0]], 0);
+  gl.uniform1f(g.u.mixv, f); gl.uniform1f(g.u.aspect, asp); gl.uniform1f(g.u.px, H / 900); gl.uniform1f(g.u.t, time); gl.uniform1f(g.u.k, 1 - .93 * calm);
+  gl.uniform1f(g.u.sz, sz); gl.uniform2f(g.u.off, wide ? .42 : 0, wide ? 0 : .4); gl.uniform2f(g.u.m, touchX, touchY);
+  gl.uniform2f(g.u.rot, spin(i), spin(i + 1)); gl.uniform3f(g.u.hue, ...HUE[i].map((h, j) => mix(h, HUE[i + 1][j], f)));
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.POINTS, 0, N); gl.disable(gl.BLEND);
+}
+
+
+/* Where the reader is, in stages: 0 is the opening, 5 the last layer, above 5 the reading sections */
+function where(){
+  const y = scrollY; let i = stages.length - 1; while (i > 0 && stages[i].offsetTop > y) i--;
+  return clamp(i + (y - stages[i].offsetTop) / stages[i].offsetHeight, 0, 6);
+}
+function frame(time){ const goal = where(); pos = still || pos === null ? goal : pos + (goal - pos) * .1; drawShapes(time); }
+function size(){
+  const w = Math.round(cv.clientWidth * scale), h = Math.round(cv.clientHeight * scale);
+  if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; gl.viewport(0, 0, W, H); }
+}
+function plain(){ if (dead) return; dead = true; const c = cv.cloneNode(); c.className = 'plain'; cv.replaceWith(c); cv = c; }
+
+if (gl) { misty = build(PASS_V, HEAD + MIST); shapes = { p:build(PT_V, PT_F, ['a', 'c', 'ph']) }; }
+if (!gl || !misty || !shapes.p) plain();
+else {
+  tri = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]));
+  const d = new Uint8Array(65536); let q = 7; for (let i = 0; i < d.length; i++) { q = q * 16807 % 2147483647; d[i] = q >> 12 & 255; }
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 256, 256, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, d);
+  for (const f of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR);
+  makeShapes(); size();
+  const im = new Image(); im.onload = () => { if (dead) return;                      /* land.png tells the globe where the continents are */
+    const c = document.createElement('canvas'); c.width = 720; c.height = 360; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const px = x.getImageData(0, 0, 720, 360).data;
+    makeShapes((lo, la) => px[(clamp(Math.floor((.5 - la / Math.PI) * 360), 0, 359) * 720 + clamp(Math.floor((lo / 6.28318 + .5) * 720), 0, 719)) * 4] > 120);
+    cv.dataset.map = 1; if (still) frame(12); };
+  im.src = 'land.png';
+  cv.addEventListener('webglcontextlost', plain);
+  addEventListener('resize', () => { if (!dead) { size(); if (still) frame(12); } });
+  if (still) { frame(12); addEventListener('scroll', () => { if (!dead) frame(12); }, { passive:true }); }
+  else {
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { touchX = e.clientX / innerWidth * 2 - 1; touchY = 1 - e.clientY / innerHeight * 2; } }, { passive:true });
+    let last = 0, slow = 0, n = 0;
+    requestAnimationFrame(function loop(now){
+      if (dead) return; requestAnimationFrame(loop);
+      if (pos > 5.9 && now - last < 32) return;                                    /* half rate behind the reading sections */
+      const dt = now - last; last = now; frame(now / 1000 + 12);
+      if (pos < 5.9 && dt < 400) { slow += dt; if (++n === 40) { if (slow / n > 27 && scale > .5) { scale *= .8; size(); } slow = n = 0; } }   /* ease sharpness down on slower graphics */
+    });
+  }
+}
+}
 </script>
 </body>
 </html>
