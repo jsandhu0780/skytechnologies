@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chat with me on Let's Talk</title>
+<meta property="og:title" content="Chat with me on Let's Talk">
+<meta property="og:description" content="Private chats and calls with the people you choose.">
+<meta property="og:site_name" content="Let's Talk">
+<style>[hidden]{display:none!important}:root{color-scheme:light dark;--accent:#4f46e5;--soft:#eef2ff}@media(prefers-color-scheme:dark){:root{--accent:#818cf8;--soft:#1e1b4b}}body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:420px;margin:0 auto;padding:48px 24px;text-align:center}h1{font-size:28px;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}p{margin:0 0 24px}ol{text-align:left;margin:0 0 28px;padding:20px 20px 20px 40px;background:var(--soft);border-radius:16px}li{margin:6px 0}a.button{display:block;padding:14px;border-radius:12px;font-weight:600;text-decoration:none;background:#4f46e5;color:#fff;margin-bottom:12px}a.plain{display:block;padding:14px;color:var(--accent);text-decoration:none}small{display:block;margin-top:24px;opacity:.7}</style>
+</head>
+<body>
+<h1 id="title">Chat on Let's Talk</h1>
+<p>Private, end-to-end encrypted chats and calls with the people you choose.</p>
+<ol id="steps" hidden>
+<li>Get the app and create your account.</li>
+<li>Come back and tap your friend's link again to start chatting.</li>
+</ol>
+<a class="button" href="https://apps.apple.com/app/id6828660867">Get Let's Talk on the App Store</a>
+<a class="plain" id="open" hidden>I already have the app</a>
+<small>For iPhone. Not available in every country yet.</small>
+<script>
+// The username is after the #, so this website's server never receives it. It's only read here.
+(function () {
+  var name = '';
+  try { name = decodeURIComponent(location.hash.slice(1)).toLowerCase().replace(/^@/, ''); } catch (e) {}
+  if (!/^[a-z0-9_.]{3,30}$/.test(name)) return;
+  document.getElementById('title').textContent = '@' + name + ' invited you to chat';
+  document.getElementById('steps').hidden = false;
+  var open = document.getElementById('open');
+  open.href = 'huddle://letstalk/invite#' + name;
+  open.hidden = false;
+})();
+</script>
+</body>
+</html>

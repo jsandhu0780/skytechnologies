@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BMYNDVTDJQ.com.jsandhu04.huddle"],
+        "components": [
+          { "/": "/letstalk/invite", "#": "?*", "comment": "Let's Talk invite links" }
+        ]
+      }
+    ]
+  }
+}
